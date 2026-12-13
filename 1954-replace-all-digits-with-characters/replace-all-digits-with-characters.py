@@ -1,7 +1,11 @@
 class Solution:
     def replaceDigits(self, s: str) -> str:
-        n = len(s)
-        arr = list(s)
-        for i in range(1, n, 2):
-            arr[i] = chr(ord(arr[i - 1]) + int(arr[i]))
-        return "".join(arr)
+        l = ""
+        val = 0
+        for i in s:
+            if i.isalpha():
+                l += i
+                val = ord(i)
+            else:
+                l += str(chr(val+int(i)))
+        return l
